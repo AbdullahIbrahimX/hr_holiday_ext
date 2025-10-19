@@ -1,0 +1,66 @@
+<odoo>
+
+    <record id="view_search_hr_leave_extension" model="ir.ui.view">
+        <field name="name">hr.leave.ext.search</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_hr_holidays_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="before">
+                <field name="barcode" string="Badge ID"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_search_hr_leave_alloc_extension" model="ir.ui.view">
+        <field name="name">hr.leave.ext.search.alloc</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.view_hr_leave_allocation_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="before">
+                <field name="barcode" string="Badge ID"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_leave_form_inherit_refuse_reason" model="ir.ui.view">
+        <field name="name">hr.leave.form.inherit.refuse.reason</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Show reason in the top group; adjust the xpath to your layout if needed -->
+            <xpath expr="//div[@name='duration_warning']" position="before">
+                <div name="refuse_text" invisible="state != 'refuse'"
+                     class="alert alert-danger mb-0" role="alert">
+                    <field name="refuse_reason" readonly="1"/>
+                </div>
+                <div name="overlap_warning" invisible="not overlap_note"
+                     class="alert alert-warning mb-0" role="alert">
+                    <field name="overlap_note" readonly="1"/>
+                </div>
+            </xpath>
+
+            <!-- Replace the default Refuse button to open our wizard instead of calling action_refuse directly -->
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="name">action_open_refuse_wizard</attribute>
+                <attribute name="type">object</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!--    <record id="view_search_hr_leave_extension" model="ir.ui.view">-->
+    <!--        <field name="name">hr.leave.ext.view.search</field>-->
+    <!--        <field name="model">hr.leave.report.calendar</field>-->
+    <!--        <field name="inherit_id" ref="hr_holidays.hr_leave_report_calendar_view_search"/>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <xpath expr="//field[@name='name']" position="before">-->
+    <!--                <searchpanel>-->
+    <!--                    <field name="company_id" groups="base.group_multi_company" icon="fa-building" enable_counters="1"/>-->
+    <!--                    <field name="department_id" icon="fa-users" enable_counters="1"/>-->
+    <!--                </searchpanel>-->
+    <!--                <field name="barcode" string="Badge ID"/>-->
+    <!--            </xpath>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+</odoo>

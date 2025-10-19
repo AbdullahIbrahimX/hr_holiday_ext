@@ -1,0 +1,15 @@
+<!--adds the field paid_leave and include_public_holidays in hr.leave.view.form.manager after the field request_unit_half-->
+<odoo>
+    <record id="hr_leave_view_form_manager_ext" model="ir.ui.view">
+        <field name="name">hr.leave.view.form.manager.ext</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='holiday_status_id']" position="after">
+                <field name="is_annual_leave" invisible="1"/>
+                <field name="paid_leave" string="Paid Leave" invisible="not is_annual_leave" />
+                <field name="include_public_holidays" string="Include Public Holidays"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

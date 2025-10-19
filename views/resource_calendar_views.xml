@@ -1,0 +1,51 @@
+<odoo>
+    <record id="view_resource_calendar_leave_unified_branches"
+            model="ir.ui.view">
+        <field name="name">resource.calendar.leave.unified.branches</field>
+        <field name="model">resource.calendar.leaves</field>
+        <field name="inherit_id" ref="resource.resource_calendar_leave_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='resource_id']" position="after">
+                <field name="target_company_ids" widget="many2many_tags"/>
+                <field name="is_clone" readonly="1"/>
+            </xpath>
+
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-muted">is_clone</attribute>
+            </xpath>
+
+            <xpath expr="//tree//field[@name='name']" position="attributes">
+                <attribute name="readonly">is_clone</attribute>
+            </xpath>
+
+            <xpath expr="//tree//field[@name='target_company_ids']" position="attributes">
+                <attribute name="readonly">is_clone</attribute>
+            </xpath>
+
+            <xpath expr="//tree//field[@name='calendar_id']" position="attributes">
+                <attribute name="readonly">is_clone</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='date_to']" position="attributes">
+                <attribute name="readonly">is_clone</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='date_from']" position="attributes">
+                <attribute name="readonly">is_clone</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_resource_calendar_leave_search"
+            model="ir.ui.view">
+        <field name="name">resource.calendar.leave.search.ext</field>
+        <field name="model">resource.calendar.leaves</field>
+        <field name="inherit_id" ref="resource.view_resource_calendar_leaves_search"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//filter[@name='filter_date']" position="before">
+                <filter name="non_clones" string="Non-clones" domain="[('is_clone','=',False)]"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
