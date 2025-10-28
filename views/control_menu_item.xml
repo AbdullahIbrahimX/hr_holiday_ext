@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- 2. Restrict child menu: "Allocations" -->
+    <record id="hr_holidays.hr_holidays_menu_manager_approve_allocations" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ ref('hr.group_hr_manager'), ref('base.group_system') ])]" />
+    </record>
+
+    <!-- 3. Restrict child menu: "Time Off" -->
+    <record id="hr_holidays.menu_open_department_leave_approve" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ ref('hr.group_hr_manager'), ref('base.group_system') , ref('hr_holiday_ext.group_hr_holidays_depman')])]" />
+    </record>
+
+</odoo>
